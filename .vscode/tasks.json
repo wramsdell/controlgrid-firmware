@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  // cmd.exe on Windows so "&&" chaining works regardless of the default terminal
+  "windows": {
+    "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+  },
+  "tasks": [
+    {
+      "label": "Build: g070-nucleo",
+      "type": "shell",
+      "command": "cmake --preset g070-nucleo && cmake --build --preset g070-nucleo",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Build: c051",
+      "type": "shell",
+      "command": "cmake --preset c051 && cmake --build --preset c051",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Flash: g070-nucleo fader",
+      "type": "shell",
+      "command": "\"${config:controlgrid.cubeCLT}/STM32CubeProgrammer/bin/STM32_Programmer_CLI\" -c port=SWD -w build/g070-nucleo/fw/fader/fader.hex -v -rst",
+      "dependsOn": "Build: g070-nucleo",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: native",
+      "type": "shell",
+      "command": "cmake --preset native && cmake --build --preset native && ctest --preset native",
+      "group": "test",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

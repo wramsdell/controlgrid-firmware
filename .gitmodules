@@ -1,0 +1,15 @@
+[submodule "vendor/cmsis-core"]
+	path = vendor/cmsis-core
+	url = https://github.com/STMicroelectronics/cmsis-core.git
+[submodule "vendor/cmsis-device-g0"]
+	path = vendor/cmsis-device-g0
+	url = https://github.com/STMicroelectronics/cmsis-device-g0.git
+[submodule "vendor/stm32g0xx-hal-driver"]
+	path = vendor/stm32g0xx-hal-driver
+	url = https://github.com/STMicroelectronics/stm32g0xx-hal-driver.git
+[submodule "vendor/cmsis-device-c0"]
+	path = vendor/cmsis-device-c0
+	url = https://github.com/STMicroelectronics/cmsis-device-c0.git
+[submodule "vendor/stm32c0xx-hal-driver"]
+	path = vendor/stm32c0xx-hal-driver
+	url = https://github.com/STMicroelectronics/stm32c0xx-hal-driver.git

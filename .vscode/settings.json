@@ -1,0 +1,19 @@
+{
+  // Where STM32CubeCLT is installed. Change the version to match yours;
+  // launch.json and tasks.json build every tool path from this one setting.
+  "controlgrid.cubeCLT": "C:/ST/STM32CubeCLT_1.23.0",
+
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+
+  "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}/build/g070-nucleo",
+    "--query-driver=**/arm-none-eabi-gcc*",
+    "--header-insertion=never"
+  ],
+  "C_Cpp.intelliSenseEngine": "disabled",
+
+  "files.associations": { "*.ld": "linkerscript" },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

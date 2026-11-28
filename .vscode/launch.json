@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Fader: NUCLEO-G070RB (ST-LINK)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "stlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/g070-nucleo/fw/fader/fader.elf",
+      "device": "STM32G070RB",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Build: g070-nucleo",
+      "serverpath": "${config:controlgrid.cubeCLT}/STLink-gdb-server/bin/ST-LINK_gdbserver.exe",
+      "stm32cubeprogrammer": "${config:controlgrid.cubeCLT}/STM32CubeProgrammer/bin",
+      "armToolchainPath": "${config:controlgrid.cubeCLT}/GNU-tools-for-STM32/bin",
+      "svdFile": "${config:controlgrid.cubeCLT}/STMicroelectronics_CMSIS_SVD/STM32G070.svd"
+    },
+    {
+      "name": "Fader: STM32C051 (ST-LINK)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "stlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/c051/fw/fader/fader.elf",
+      "device": "STM32C051F8",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Build: c051",
+      "serverpath": "${config:controlgrid.cubeCLT}/STLink-gdb-server/bin/ST-LINK_gdbserver.exe",
+      "stm32cubeprogrammer": "${config:controlgrid.cubeCLT}/STM32CubeProgrammer/bin",
+      "armToolchainPath": "${config:controlgrid.cubeCLT}/GNU-tools-for-STM32/bin",
+      "svdFile": "${config:controlgrid.cubeCLT}/STMicroelectronics_CMSIS_SVD/STM32C051.svd"
+    }
+  ]
+}

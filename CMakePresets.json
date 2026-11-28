@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "mcu",
+      "hidden": true,
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake"
+    },
+    {
+      "name": "native",
+      "displayName": "Native: protocol library + unit tests",
+      "inherits": "base",
+      "cacheVariables": { "CG_TARGET": "native" }
+    },
+    {
+      "name": "g070-nucleo",
+      "displayName": "NUCLEO-G070RB prototype (48 MHz, C051 memory limits)",
+      "inherits": "mcu",
+      "cacheVariables": { "CG_TARGET": "g070_nucleo" }
+    },
+    {
+      "name": "c051",
+      "displayName": "STM32C051F8P6",
+      "inherits": "mcu",
+      "cacheVariables": { "CG_TARGET": "c051" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "native", "configurePreset": "native" },
+    { "name": "g070-nucleo", "configurePreset": "g070-nucleo" },
+    { "name": "c051", "configurePreset": "c051" }
+  ],
+  "testPresets": [
+    {
+      "name": "native",
+      "configurePreset": "native",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

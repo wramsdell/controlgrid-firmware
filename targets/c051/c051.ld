@@ -1,0 +1,8 @@
+/* STM32C051F8P6: 64 KB flash, 12 KB RAM. */
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 12K
+}
+
+INCLUDE cg_sections.ld
