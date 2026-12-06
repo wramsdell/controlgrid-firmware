@@ -8,6 +8,7 @@
  */
 #include "cg_board.h"
 
+#include <stdint.h>
 #include "stm32c0xx.h"
 #include "stm32c0xx_ll_bus.h"
 #include "stm32c0xx_ll_gpio.h"
@@ -73,3 +74,9 @@ void cg_board_led_toggle(void)
 {
     LL_GPIO_TogglePin(LED_PORT, LED_PIN);
 }
+
+/* TODO: implement once the C051 board pinout is finalised. */
+void     cg_board_motor_drive(int8_t dir) { (void)dir; }
+void     cg_board_motor_brake(void)       {}
+uint16_t cg_board_pot_read(void)          { return 0u; }
+uint16_t cg_board_ilim_read(void)         { return 0u; }

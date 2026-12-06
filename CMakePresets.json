@@ -28,6 +28,12 @@
       "cacheVariables": { "CG_TARGET": "g070_nucleo" }
     },
     {
+      "name": "g071-nucleo",
+      "displayName": "NUCLEO-G071RB prototype (48 MHz, C051 memory limits, has TIM2)",
+      "inherits": "mcu",
+      "cacheVariables": { "CG_TARGET": "g071_nucleo" }
+    },
+    {
       "name": "c051",
       "displayName": "STM32C051F8P6",
       "inherits": "mcu",
@@ -37,6 +43,7 @@
   "buildPresets": [
     { "name": "native", "configurePreset": "native" },
     { "name": "g070-nucleo", "configurePreset": "g070-nucleo" },
+    { "name": "g071-nucleo", "configurePreset": "g071-nucleo" },
     { "name": "c051", "configurePreset": "c051" }
   ],
   "testPresets": [

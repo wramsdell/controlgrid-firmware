@@ -4,8 +4,8 @@ cmake_minimum_required(VERSION 3.22)
 #   native       host build of the protocol library and its unit tests
 #   g070_nucleo  NUCLEO-G070RB prototype (runs at 48 MHz, links with C051 limits)
 #   c051         STM32C051F8P6 production target
-set(CG_TARGET "native" CACHE STRING "Build target: native, g070_nucleo or c051")
-set_property(CACHE CG_TARGET PROPERTY STRINGS native g070_nucleo c051)
+set(CG_TARGET "native" CACHE STRING "Build target: native, g070_nucleo, g071_nucleo or c051")
+set_property(CACHE CG_TARGET PROPERTY STRINGS native g070_nucleo g071_nucleo c051)
 
 project(ControlGrid VERSION 0.1.0 LANGUAGES C)
 
